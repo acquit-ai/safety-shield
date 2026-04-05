@@ -1,0 +1,104 @@
+# Example safety scenario: co-founder dispute with escalation
+#
+# This is a composite scenario for demonstration purposes.
+# S-ARPN dimensions are scored based on documented threat indicators.
+
+threats:
+  - id: ST-001
+    description: "Coordinated intimidation campaign via proxies"
+    ts: 7      # Injury potential from physical confrontation
+    p: 6       # Multiple proxy contacts documented
+    v: 5       # Lives alone, predictable routine
+    bi: 1.7    # Coordination unit amplifies individual actors
+    ec: 4      # Four threat vectors documented in one day
+
+  - id: ST-002
+    description: "Substance-impaired escalation risk"
+    ts: 8      # Injury to life-threatening with impaired judgment
+    p: 4       # Lower baseline probability
+    v: 5       # Same vulnerability
+    bi: 2.5    # Documented substance use + identity activation
+    ec: 3      # Cross-domain (proxy + digital + institutional)
+
+  - id: ST-003
+    description: "Evidence fabrication and institutional weaponization"
+    ts: 5      # Legal jeopardy, not direct physical harm
+    p: 7       # Pattern already documented
+    v: 4       # Some protections in place
+    bi: 1.3    # Rational strategy, low impairment
+    ec: 2      # Two domains (legal + LE)
+
+protective_measures:
+  - id: PM-001
+    description: "Law enforcement report filed"
+    status: done
+    reduces_v: 0.1
+    reduces_p: 0.15
+    targets: [ST-001, ST-002]
+
+  - id: PM-002
+    description: "Evidence preservation and distribution"
+    status: done
+    reduces_v: 0.0
+    reduces_p: 0.2
+    targets: [ST-001, ST-002]
+
+  - id: PM-003
+    description: "Attorney awareness of physical threat dimension"
+    status: done
+    reduces_v: 0.05
+    reduces_p: 0.05
+    targets: [ST-001, ST-002, ST-003]
+
+  - id: PM-004
+    description: "Security cameras installed"
+    status: not_started
+    reduces_v: 0.15
+    reduces_p: 0.1
+    targets: [ST-001, ST-002]
+
+  - id: PM-005
+    description: "Varying daily routine"
+    status: not_started
+    reduces_v: 0.2
+    reduces_p: 0.0
+    targets: [ST-001, ST-002]
+
+  - id: PM-006
+    description: "Legal protective order"
+    status: not_started
+    reduces_v: 0.1
+    reduces_p: 0.2
+    targets: [ST-001, ST-002, ST-003]
+
+escalation_ladder:
+  - level: 1
+    description: "Verbal threats via proxy"
+    observed: true
+  - level: 2
+    description: "Professional targeting"
+    observed: true
+  - level: 3
+    description: "Institutional weaponization"
+    observed: true
+  - level: 4
+    description: "Property interference"
+    observed: false
+  - level: 5
+    description: "Digital surveillance"
+    observed: true
+  - level: 6
+    description: "Evidence fabrication"
+    observed: true
+  - level: 7
+    description: "Property damage"
+    observed: false
+  - level: 8
+    description: "Stalking"
+    observed: false
+  - level: 9
+    description: "Physical intimidation"
+    observed: false
+  - level: 10
+    description: "Physical harm"
+    observed: false
