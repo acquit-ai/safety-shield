@@ -1,0 +1,58 @@
+{
+  "name": "safety-shield",
+  "version": "0.1.0",
+  "description": "S-ARPN: Physical safety scoring as a continuous constraint on strategic decision systems",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "safety",
+    "fmea",
+    "fmeca",
+    "risk-assessment",
+    "s-arpn",
+    "arpn",
+    "industrial-safety",
+    "robotics",
+    "cobots",
+    "drones",
+    "threat-assessment",
+    "behavioral-impairment"
+  ],
+  "author": "Colin McNamara",
+  "license": "MIT",
+  "homepage": "https://github.com/acquit-ai/safety-shield",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acquit-ai/safety-shield.git",
+    "directory": "typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/acquit-ai/safety-shield/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
